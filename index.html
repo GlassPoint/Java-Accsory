@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JAVA GLASS | Pure Glass Solutions</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#06152e;--blue:#0b2f65;--cyan:#20c5e8;--bg:#f4f7fc;--ink:#10213b;--muted:#718096;--line:#dce7f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{position:sticky;top:0;z-index:20;background:#06152ef7;color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;box-shadow:0 5px 25px #06152e30}
+.logo{font-size:26px;font-weight:950;letter-spacing:2px;color:white;text-decoration:none}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-size:13px;color:white;text-decoration:none;font-weight:bold}
+nav a:hover{color:var(--cyan)}
+select{padding:11px;border:0;border-radius:8px;background:white}
+.hero{min-height:590px;display:flex;align-items:center;padding:75px 8%;color:white;background:linear-gradient(90deg,#03132ef5,#082d65d9,#06152e30),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1900&q=95') center/cover}
+.hero-content{max-width:790px}
+.hero small{color:var(--cyan);font-weight:900;letter-spacing:5px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.08;margin:22px 0}
+.hero p{font-size:17px;line-height:1.9;color:#e0eaff;max-width:650px}
+.btn{display:inline-block;background:var(--cyan);color:#06244b;border:0;border-radius:9px;font-weight:900;padding:15px 24px;text-decoration:none;cursor:pointer}
+.btn:hover{background:white}
+.stats{display:flex;gap:35px;flex-wrap:wrap;margin-top:35px}
+.stats strong{display:block;font-size:22px}
+.stats span{font-size:12px;color:#c9dcf7}
+section{padding:65px 6%}
+.heading{margin-bottom:25px}
+.heading h2{font-size:clamp(26px,4vw,38px);color:var(--navy);margin:0 0 10px}
+.sub{color:var(--muted);line-height:1.7}
+.switcher{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}
+.switcher button{padding:13px 21px;border:1px solid var(--line);background:white;border-radius:9px;color:var(--blue);font-weight:900;cursor:pointer}
+.switcher button.active{background:var(--blue);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 25px #06152e0c;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 15px 30px #06152e18}
+.photo{height:205px;background:linear-gradient(135deg,#dcecff,#f5faff);display:flex;align-items:center;justify-content:center;color:#7590ad}
+.photo img{width:100%;height:100%;object-fit:cover}
+.cardbody{padding:19px}
+.card h3{color:var(--navy);margin:5px 0 12px}
+.card p{font-size:14px;color:var(--muted);line-height:1.7}
+.price-section{background:#edf4fc}
+.tablewrap{overflow:auto;background:white;border-radius:13px;border:1px solid var(--line);margin:17px 0 36px}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{padding:15px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+th{background:#e5effc;color:var(--blue)}
+.price-section h3{color:var(--blue);margin-top:35px}
+.empty{padding:30px;background:white;border-radius:12px;color:var(--muted)}
+.contact{background:linear-gradient(120deg,#06152e,#0b3979);text-align:center;color:white}
+.contact h2{color:white}.contact p{color:#d6e6ff}
+footer{background:#030d20;color:#b5c7df;text-align:center;padding:27px}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#12a86b;color:white;text-decoration:none;padding:15px 21px;border-radius:40px;font-weight:900;z-index:30;box-shadow:0 5px 20px #0003}
+[dir=rtl] .hero-content,[dir=rtl] section{text-align:right}
+@media(max-width:650px){
+ header{padding:13px 4%}.logo{font-size:22px}nav{gap:12px}nav a{font-size:11px}
+ .hero{min-height:490px;padding:55px 6%}
+ section{padding:45px 5%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .photo{height:145px}.cardbody{padding:13px}.card h3{font-size:15px}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="#home">JAVA <span>GLASS</span></a>
+<nav>
+<a href="#home" data-t="home">Home</a>
+<a href="#catalogue" data-t="catalogue">Catalogue</a>
+<a href="#prices" data-t="prices">Prices</a>
+<a href="#contact" data-t="contact">Contact</a>
+</nav>
+<select id="language" onchange="changeLanguage(this.value)">
+<option value="en">Translate</option>
+<option value="sw">Kiswahili</option>
+<option value="fr">French</option>
+<option value="zh">Chinese</option>
+<option value="ar">Arabic</option>
+</select>
+</header>
+
+<div class="hero" id="home">
+<div class="hero-content">
+<small>PURE GLASS SOLUTIONS</small>
+<h1 data-t="hero">Bringing Clarity, Strength & Elegance to Every Space.</h1>
+<p data-t="intro">Discover premium glass products, precision processing and modern glass solutions for homes, offices and commercial projects.</p>
+<a class="btn" href="#catalogue" data-t="explore">Explore Our Products</a>
+<div class="stats">
+<div><strong>Premium</strong><span>Glass Quality</span></div>
+<div><strong>Modern</strong><span>Glass Solutions</span></div>
+<div><strong>Reliable</strong><span>Professional Service</span></div>
+</div>
+</div>
+</div>
+
+<section id="catalogue">
+<div class="heading">
+<h2 data-t="catalogueTitle">Explore Our Collection</h2>
+<p class="sub" data-t="catalogueSub">Discover premium glass products and featured architectural projects.</p>
+</div>
+<div class="switcher">
+<button id="allBtn" class="active" onclick="showProducts('all')" data-t="all">All Products</button>
+<button id="featuredBtn" onclick="showProducts('featured')" data-t="featured">Featured Projects</button>
+</div>
+<div class="grid" id="productGrid">
+<div class="empty">Loading catalogue...</div>
+</div>
+</section>
+
+<section class="price-section" id="prices">
+<div class="heading">
+<h2 data-t="priceTitle">Glass Price Catalogue</h2>
+<p class="sub" data-t="priceSub">Our current glass prices in Tanzanian Shillings (TZS). Prices are before VAT.</p>
+</div>
+
+<h3>01. Tempered Glass</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Glass Type</th><th>Thickness</th><th>Price (TZS)</th></tr></thead>
+<tbody id="temperedPrices"><tr><td colspan="3">Loading...</td></tr></tbody>
+</table></div>
+
+<h3>02. Non-Tempered Glass — Cut / Polish</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Glass Type</th><th>Thickness</th><th>Cut (TZS)</th><th>Polish (TZS)</th></tr></thead>
+<tbody id="nonTemperedPrices"><tr><td colspan="4">Loading...</td></tr></tbody>
+</table></div>
+
+<h3>03. Glass Processing Services</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Processing Service</th><th>Unit</th><th>Price (TZS)</th></tr></thead>
+<tbody id="processingPrices"><tr><td colspan="3">Loading...</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="contact" id="contact">
+<h2 data-t="contactTitle">Let's Build Something Clear.</h2>
+<p>Contact JAVA GLASS for enquiries, quotations and project requirements.</p>
+<p>Dar es Salaam, Tanzania</p>
+<p><strong>+255 610 100 385</strong></p>
+<a class="btn" href="https://wa.me/255610100385?text=Hello%20JAVA%20GLASS%2C%20I%20would%20like%20to%20enquire%20about%20your%20glass%20products.">Contact Us on WhatsApp</a>
+</section>
+
+<footer>© <span id="year"></span> JAVA GLASS | PURE GLASS SOLUTIONS</footer>
+<a class="whatsapp" href="https://wa.me/255610100385">WhatsApp</a>
+
+<script>
+const SUPABASE_URL="https://ktebpqezyqcdufbslzyu.supabase.co";
+const SUPABASE_KEY="sb_publishable_FTXkFZHIajbhIY7NaGidDg_zMsxdIny";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let products=[],categories=[],selected="all";
+const el=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>n==null?"—":Number(n).toLocaleString("en-US");
+
+function productCard(p){
+const cat=categories.find(c=>c.id===p.category_id);
+const details=Object.entries(p.attributes||{}).filter(([k,v])=>v!=="").map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("");
+return `<article class="card">
+<div class="photo">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:"<span>JAVA GLASS</span>"}</div>
+<div class="cardbody">
+<h3>${esc(p.name)}</h3>
+<p>${esc(p.description||"Premium glass products and solutions.")}</p>
+${details}
+</div></article>`;
+}
+
+function showProducts(type){
+selected=type;
+el("allBtn").classList.toggle("active",type==="all");
+el("featuredBtn").classList.toggle("active",type==="featured");
+
+const list=products.filter(p=>{
+const c=categories.find(x=>x.id===p.category_id);
+return type==="all" ? c?.category_type!=="featured" : c?.category_type==="featured";
+});
+el("productGrid").innerHTML=list.length?list.map(productCard).join(""):'<div class="empty">No products available at the moment.</div>';
+}
+
+async function loadProducts(){
+const [c,p]=await Promise.all([
+db.from("categories").select("*").eq("is_active",true).order("sort_order"),
+db.from("products").select("*").eq("is_active",true).order("sort_order")
+]);
+if(c.error||p.error){
+el("productGrid").innerHTML='<div class="empty">Catalogue temporarily unavailable. Please try again later.</div>';
+console.error(c.error,p.error);return;
+}
+categories=c.data||[];
+products=p.data||[];
+showProducts(selected);
+}
+
+async function loadPrices(){
+const {data,error}=await db.from("price_items")
+.select("*").eq("is_active",true).order("sort_order");
+if(error){
+console.error(error);
+return;
+}
+const rows=data||[];
+const group=s=>rows.filter(p=>p.section===s);
+
+el("temperedPrices").innerHTML=group("tempered").map(p=>`
+<tr><td>${esc(p.item_name)}</td><td>${esc(p.thickness||"—")}</td>
+<td>${money(p.price)}</td></tr>`).join("")||'<tr><td colspan="3">No prices available.</td></tr>';
+
+el("nonTemperedPrices").innerHTML=group("non_tempered").map(p=>`
+<tr><td>${esc(p.item_name)}</td><td>${esc(p.thickness||"—")}</td>
+<td>${money(p.cut_price)}</td><td>${money(p.polish_price)}</td></tr>`).join("")||'<tr><td colspan="4">No prices available.</td></tr>';
+
+el("processingPrices").innerHTML=group("processing").map(p=>`
+<tr><td>${esc(p.item_name)}</td><td>${esc(p.unit||"—")}</td>
+<td>${money(p.price)}</td></tr>`).join("")||'<tr><td colspan="3">No services available.</td></tr>';
+}
+
+const translations={
+en:{home:"Home",catalogue:"Catalogue",prices:"Prices",contact:"Contact",hero:"Bringing Clarity, Strength & Elegance to Every Space.",intro:"Discover premium glass products, precision processing and modern glass solutions for homes, offices and commercial projects.",explore:"Explore Our Products",catalogueTitle:"Explore Our Collection",catalogueSub:"Discover premium glass products and featured architectural projects.",all:"All Products",featured:"Featured Projects",priceTitle:"Glass Price Catalogue",priceSub:"Our current glass prices in Tanzanian Shillings (TZS). Prices are before VAT.",contactTitle:"Let's Build Something Clear."},
+sw:{home:"Nyumbani",catalogue:"Bidhaa",prices:"Bei",contact:"Mawasiliano",hero:"Tunaleta Uwazi, Nguvu na Urembo Kila Mahali.",intro:"Gundua bidhaa bora za vioo, uchakataji wa kisasa na suluhisho za vioo kwa nyumba, ofisi na majengo ya biashara.",explore:"Angalia Bidhaa Zetu",catalogueTitle:"Chunguza Bidhaa Zetu",catalogueSub:"Gundua bidhaa bora za vioo na miradi yetu ya kipekee.",all:"Bidhaa Zote",featured:"Miradi Maalumu",priceTitle:"Orodha ya Bei za Vioo",priceSub:"Bei zetu kwa Shilingi za Tanzania (TZS). Bei hazijajumuisha VAT.",contactTitle:"Tujenge Kitu cha Kipekee."},
+fr:{home:"Accueil",catalogue:"Catalogue",prices:"Prix",contact:"Contact",hero:"Clarté, résistance et élégance pour chaque espace.",intro:"Découvrez nos produits verriers haut de gamme et nos solutions modernes.",explore:"Découvrir nos produits",catalogueTitle:"Découvrez notre collection",catalogueSub:"Découvrez nos produits et projets architecturaux.",all:"Tous les produits",featured:"Projets en vedette",priceTitle:"Catalogue des prix du verre",priceSub:"Prix en shillings tanzaniens (TZS), hors TVA.",contactTitle:"Créons quelque chose de remarquable."},
+zh:{home:"首页",catalogue:"产品目录",prices:"价格",contact:"联系我们",hero:"为每个空间带来清晰、坚固与优雅。",intro:"探索优质玻璃产品、精密加工和现代玻璃解决方案。",explore:"探索我们的产品",catalogueTitle:"探索我们的产品",catalogueSub:"发现优质玻璃产品和精选建筑项目。",all:"所有产品",featured:"精选项目",priceTitle:"玻璃价格目录",priceSub:"价格以坦桑尼亚先令计价，不含增值税。",contactTitle:"让我们打造美好空间。"},
+ar:{home:"الرئيسية",catalogue:"الكتالوج",prices:"الأسعار",contact:"اتصل بنا",hero:"وضوح وقوة وأناقة لكل مساحة.",intro:"اكتشف منتجات الزجاج الفاخرة وخدمات المعالجة الدقيقة والحلول الحديثة.",explore:"استكشف منتجاتنا",catalogueTitle:"اكتشف مجموعتنا",catalogueSub:"اكتشف منتجات الزجاج والمشاريع المعمارية المميزة.",all:"جميع المنتجات",featured:"المشاريع المميزة",priceTitle:"كتالوج أسعار الزجاج",priceSub:"الأسعار بالشلن التنزاني ولا تشمل ضريبة القيمة المضافة.",contactTitle:"لنصنع شيئاً مميزاً."}
+};
+
+function changeLanguage(lang){
+const t=translations[lang]||translations.en;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(node=>{
+const key=node.dataset.t;
+if(t[key])node.textContent=t[key];
+});
+}
+
+el("year").textContent=new Date().getFullYear();
+loadProducts();
+loadPrices();
+</script>
+</body>
+</html>

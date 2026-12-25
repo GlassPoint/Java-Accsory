@@ -7,7 +7,7 @@ header{background:#fff;padding:18px;border-bottom:1px solid #eee;position:sticky
 .brand{font-size:26px;font-weight:900;color:#06152e}.brand span{color:#ff6a00}
 .sub{font-size:11px;letter-spacing:3px;color:#888}
 main{max-width:1100px;margin:auto;padding:14px 12px 100px}
-input,textarea,button{font:inherit}input,textarea{padding:12px;border:1px solid #ddd;border-radius:24px;width:100%;background:#fff}
+input,textarea,button{font:inherit}input,textarea{padding:12px;border:1px solid #ddd;border-radius:24px;width:100%}
 #sellers{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
 #sellerList{display:flex;gap:12px;overflow-x:auto;padding-top:10px}
 .seller{border:2px solid #eee;background:#fff;border-radius:14px;padding:10px;min-width:100px}
@@ -32,7 +32,7 @@ dialog{border:0;border-radius:20px;width:min(94%,480px)}dialog::backdrop{backgro
 <header><div class="brand">JAVA <span>GLASS</span></div>
 <div class="sub">PURE GLASS SOLUTIONS</div></header>
 <main>
-<div id="sellers"><b>Tuma order kwa nani?</b><div id="sellerList"></div></div>
+<div id="sellers"><b>Tuma order kwa nani?</b><div id="sellerList">Inapakia...</div></div>
 <input id="search" placeholder="Tafuta kifaa...">
 <div id="products"></div>
 <button id="more" onclick="showMore()">ONYESHA ZAIDI</button></main>
@@ -46,7 +46,17 @@ dialog{border:0;border-radius:20px;width:min(94%,480px)}dialog::backdrop{backgro
 <p><textarea id="notes" placeholder="Notes"></textarea></p>
 <button class="primary" style="width:100%" onclick="sendOrder()">Send to WhatsApp</button>
 <p id="message"></p><button onclick="cart.close()">Close</button></dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+firebase.initializeApp({
+apiKey:"AIzaSyB4LwsoDZULSzUqS36mzvKaiCnkQnFLJww",
+authDomain:"java-glass.firebaseapp.com",projectId:"java-glass",
+storageBucket:"java-glass.firebasestorage.app",
+messagingSenderId:"761162310426",
+appId:"1:761162310426:web:fab63fbd69854c633a02a3"});
+const db=firebase.firestore();
 const NAMES={A:"Glass Clip Spider",B:"Rubber Strip",C:"Rubber Strip Magnetic",D:"Securing Clip",E:"Bathroom Clip",F:"Small Hanging Wheel",G:"Door Handle",H:"Floor Spring",I:"Door Clamp",J:"Door Lock",K:"Three Words Hinge",L:"Wall Clamp",M:"Top Shaft Pivot",N:"Automatic Door Accessories",O:"Glass Clamp",P:"Glass Hanging Wheel",Q:"Wall Bracket",R:"Swimming Pool Clip",S:"Handle",T:"Glass Clamp Sliding Door",U:"Handrail Nails",V:"Magnetic Strip",W:"Glass Clamp Four Claw",X:"Door Channel Combo XY+YZ",Y:"Sliding Door Frame",Z:"U Channel",a:"Pipe Connector",b:"Pipe",c:"Pipe Bracket"};
 const DATA=`A|Z-090A|6500
 B|Z-2009 10MM|5000
@@ -140,25 +150,27 @@ O|Z-3003 BLACK|15000
 c|Z-3127 25#|15000
 c|Z-3127 25# BLACK|20000`;
 let items=DATA.split("\n").map((r,i)=>{const x=r.split("|");
-return{id:i+1,name:NAMES[x[0]],code:x[1],price:+x[2]}});
-try{const saved=JSON.parse(localStorage.getItem("JG_PRODUCTS")||"null");
-if(saved&&saved.length)items=saved.map((x,i)=>({id:i+1,name:x.name,code:x.code,price:+x.price}))}catch(e){}
-const fileName=c=>"images/"+c.replace(/[^A-Za-z0-9]+/g,"-")+".jpg";
+return{id:i+1,name:NAMES[x[0]],code:x[1],price:+x[2],photoUrl:""}});
 let qty={},limit=20,selectedSeller=null,sellers=[];
-try{sellers=JSON.parse(localStorage.getItem("JG_RECEIVERS")||"[]")}catch(e){}
 const $=id=>document.getElementById(id);
+function renderSellers(){
 $("sellerList").innerHTML=sellers.length?"":"<small>Hakuna mpokeaji bado</small>";
 sellers.forEach(s=>{const b=document.createElement("button");b.className="seller";
-b.innerHTML=`<img src="${s.photo}" onerror="this.outerHTML='👤'"><br><b>${s.name}</b>`;
+b.innerHTML=`<img src="${s.photoUrl||""}" onerror="this.outerHTML='👤'"><br><b>${s.name}</b>`;
 b.onclick=()=>{selectedSeller=s;document.querySelectorAll(".seller")
 .forEach(x=>x.style.borderColor="#eee");b.style.borderColor="#ff6a00"};
-$("sellerList").appendChild(b)});
+$("sellerList").appendChild(b)})}
+db.collection("catalogueReceivers").onSnapshot(snap=>{
+sellers=snap.docs.map(d=>d.data());renderSellers()},
+()=>{$("sellerList").innerHTML="<small>Imeshindwa kupakia wapokeaji</small>"});
+db.collection("catalogueProducts").orderBy("id").onSnapshot(snap=>{
+if(!snap.empty)items=snap.docs.map(d=>d.data());render()});
 function filtered(){const q=$("search").value.toLowerCase();
 return items.filter(x=>(x.name+" "+x.code).toLowerCase().includes(q))}
 function render(){const list=filtered();
 $("products").innerHTML=list.slice(0,limit).map(x=>
 `<div class="product"><div class="art" onclick="openPhoto(${x.id})">⚙️
-<img loading="lazy" decoding="async" src="${fileName(x.code)}" onerror="this.remove()"></div>
+${x.photoUrl?`<img loading="lazy" decoding="async" src="${x.photoUrl}">`:""}</div>
 <div class="info"><div class="name">${x.name}</div>
 <div class="variant">${x.code}</div><div class="step">
 <button onclick="change(${x.id},-1)">−</button>
@@ -169,8 +181,9 @@ $("count").textContent=Object.values(qty).reduce((a,b)=>a+b,0)}
 function showMore(){limit+=20;render()}
 function setQty(id,v){qty[id]=Math.max(0,Math.min(10000,+v||0));render()}
 function change(id,n){qty[id]=Math.max(0,(qty[id]||0)+n);render()}
-function openPhoto(id){const x=items[id-1];$("photoTitle").textContent=x.name;
-$("photoVariant").textContent=x.code;$("bigPhoto").src=fileName(x.code);photoBox.showModal()}
+function openPhoto(id){const x=items.find(v=>v.id===id);
+$("photoTitle").textContent=x.name;$("photoVariant").textContent=x.code;
+$("bigPhoto").src=x.photoUrl||"";photoBox.showModal()}
 function openCart(){$("cartLines").innerHTML=items.filter(x=>qty[x.id]>0)
 .map(x=>`<div class="line"><span>${x.name}<br><small>${x.code}</small></span>
 <b>× ${qty[x.id]}</b></div>`).join("")||"Order is empty";cart.showModal()}

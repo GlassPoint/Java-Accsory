@@ -163,14 +163,20 @@ $("sellerList").appendChild(b)})}
 db.collection("catalogueReceivers").onSnapshot(snap=>{
 sellers=snap.docs.map(d=>d.data());renderSellers()},
 ()=>{$("sellerList").innerHTML="<small>Imeshindwa kupakia wapokeaji</small>"});
-db.collection("catalogueProducts").orderBy("id").onSnapshot(snap=>{
-if(!snap.empty)items=snap.docs.map(d=>d.data());render()});
+db.collection("catalogueProducts").onSnapshot(snap=>{
+if(!snap.empty){
+const fromDb=snap.docs.map(d=>{const p=d.data();
+return{id:+p.id||+d.id,name:p.name,code:p.code,price:p.price,photoUrl:p.photoUrl||""}});
+const map={};items.forEach(x=>map[x.id]=x);
+fromDb.forEach(p=>{map[p.id]=Object.assign({},map[p.id]||{},p)});
+items=Object.values(map).sort((a,b)=>a.id-b.id)}
+render()});
 function filtered(){const q=$("search").value.toLowerCase();
 return items.filter(x=>(x.name+" "+x.code).toLowerCase().includes(q))}
 function render(){const list=filtered();
 $("products").innerHTML=list.slice(0,limit).map(x=>
 `<div class="product"><div class="art" onclick="openPhoto(${x.id})">⚙️
-${x.photoUrl?`<img loading="lazy" decoding="async" src="${x.photoUrl}">`:""}</div>
+${x.photoUrl?`<img loading="lazy" decoding="async" src="${x.photoUrl}" onerror="this.remove()">`:""}</div>
 <div class="info"><div class="name">${x.name}</div>
 <div class="variant">${x.code}</div><div class="step">
 <button onclick="change(${x.id},-1)">−</button>

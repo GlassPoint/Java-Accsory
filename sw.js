@@ -1,9 +1,9 @@
-const CACHE = "java-accesry-v1";
+const CACHE = "java-accesry-v2";
 const FILES = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./IMG-20261225-WA4578_converted.jpg"
+  "./IMG-20261225-WA4578_converted.png"
 ];
 
 self.addEventListener("install", (e) => {

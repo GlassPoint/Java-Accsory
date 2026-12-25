@@ -35,7 +35,8 @@ dialog{border:0;border-radius:20px;width:min(94%,480px)}dialog::backdrop{backgro
 #bigPhoto{width:100%;max-height:70vh;object-fit:contain}
 .line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
 input,textarea{font:inherit}dialog input,dialog textarea{padding:12px;border:1px solid #ddd;border-radius:14px;width:100%}
-</style></head><body>
+</style><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a1f44"></head><body>
 <header><div class="brand">JAVA <span>GLASS</span></div>
 <div class="sub">PURE GLASS SOLUTIONS</div>
 <input id="search" placeholder="🔍 Tafuta kifaa au code..."></header>
@@ -252,4 +253,8 @@ location.href="https://wa.me/"+(selectedSeller?selectedSeller.phone:"25578952075
 "?text="+encodeURIComponent(msg)}
 $("search").oninput=()=>{limit=24;render()};
 renderSellers();render();
+</script><script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
 </script></body></html>

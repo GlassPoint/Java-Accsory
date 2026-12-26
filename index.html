@@ -2,72 +2,99 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JAVA GLASS Accessories</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f4f4f6;color:#222}
-header{background:linear-gradient(120deg,#06152e,#0d2c52);color:#fff;padding:14px 14px 12px;position:sticky;top:0;z-index:9;box-shadow:0 2px 12px #0003}
-.brand{font-size:27px;font-weight:900}.brand span{color:#ff6a00}
-.sub{font-size:10px;letter-spacing:3px;color:#bcd0e8;margin:2px 0 10px}
-#search{width:100%;padding:13px 16px;border:0;border-radius:24px;font:inherit}
-main{max-width:1100px;margin:auto;padding:12px 10px 104px}
-.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
-#sellerList{display:flex;gap:12px;overflow-x:auto;padding-top:10px}
-.seller{border:2px solid #eee;background:#fff;border-radius:14px;padding:10px;min-width:96px}
-.seller img{width:58px;height:58px;border-radius:50%;object-fit:cover}
-#cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}
-.chip{white-space:nowrap;border:0;background:#fff;padding:10px 14px;border-radius:20px;font-weight:800;color:#333}
-.chip.on{background:#ff6a00;color:#fff}
-h2.sec{font-size:19px;margin:16px 2px 10px;color:#06152e}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
-.product{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 6px #0001}
-.art{aspect-ratio:1;background:#eee;position:relative;cursor:zoom-in}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;top:8px;left:8px;background:#ff6a00;color:#fff;font-size:11px;font-weight:900;padding:5px 8px;border-radius:12px;z-index:2}
-.info{padding:11px}
-.name{font-weight:800;font-size:15px;line-height:1.25;min-height:38px}
-.variant{font-size:12px;color:#888;margin:5px 0 10px}
-.step{display:flex;gap:6px}.step button{width:40px;height:42px;border:0;border-radius:10px;background:#f0f0f0;font-size:21px;font-weight:900}
-.step button:last-child{background:#ff6a00;color:#fff}
-.step input{width:100%;text-align:center;font-weight:900;border:1px solid #eee;border-radius:10px;padding:9px 2px;font:inherit}
-#more{width:100%;padding:15px;border:0;border-radius:24px;background:#fff;font-weight:900;margin-top:14px;color:#ff6a00}
-footer{position:fixed;bottom:0;left:0;right:0;background:#06152e;color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;z-index:9}
-footer button,.primary{background:#ff6a00;color:#fff;border:0;padding:13px 20px;border-radius:24px;font-weight:900}
-dialog{border:0;border-radius:20px;width:min(94%,480px)}dialog::backdrop{background:#0009}
-#bigPhoto{width:100%;max-height:70vh;object-fit:contain}
-.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
-input,textarea{font:inherit}dialog input,dialog textarea{padding:12px;border:1px solid #ddd;border-radius:14px;width:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#101828;background:radial-gradient(720px 400px at 100% 0,#ff6a0017,transparent 60%),radial-gradient(620px 380px at 0 260px,#2f6fd614,transparent 60%),linear-gradient(#f3f6fb,#e9eef6)}
+header{position:sticky;top:0;z-index:20;color:#fff;padding:18px 16px 16px;overflow:hidden;background:linear-gradient(125deg,#040d20,#0a2148 55%,#0e2f57);box-shadow:0 14px 36px #06152e45;border-bottom:1px solid #ffffff22}
+header:before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:-115px;top:-225px;background:radial-gradient(circle,#ff6a0070,transparent 65%);animation:float 7s ease-in-out infinite alternate}
+header:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;left:-130px;bottom:-225px;background:radial-gradient(circle,#2f6fd670,transparent 65%);animation:float 9s ease-in-out infinite alternate-reverse}
+@keyframes float{from{transform:translateY(0) scale(1)}to{transform:translateY(28px) scale(1.13)}}
+.top{max-width:1100px;margin:auto;position:relative;z-index:1}
+.brandRow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.brand{font-size:32px;font-weight:900;letter-spacing:.4px;line-height:1;text-shadow:0 4px 18px #0006}
+.brand span{background:linear-gradient(90deg,#ff8a2a,#ff5a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.live{font-size:10px;font-weight:900;letter-spacing:2px;color:#ffd9bd;border:1px solid #ff6a0066;background:#ff6a001c;padding:7px 11px;border-radius:999px;white-space:nowrap}
+.live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff6a00;margin-right:6px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.sub{font-size:10px;letter-spacing:4px;color:#bcd0e8;margin:8px 0 15px;font-weight:700}
+.sub:after{content:"";display:block;width:46px;height:3px;border-radius:99px;margin-top:8px;background:linear-gradient(90deg,#ff6a00,transparent)}
+.searchWrap{position:relative}
+#search{width:100%;padding:15px 18px 15px 46px;border:1px solid #ffffff36;border-radius:999px;font:inherit;background:#ffffff16;color:#fff;outline:none;transition:.2s;box-shadow:inset 0 1px 0 #ffffff2b,0 10px 24px #0003}
+#search::placeholder{color:#c7d6ee}#search:focus{background:#ffffff24;border-color:#ff6a00;box-shadow:0 0 0 4px #ff6a0028}
+.searchWrap:before{content:"⌕";position:absolute;left:17px;top:50%;transform:translateY(-54%);font-size:24px;color:#ffb37a}
+main{max-width:1100px;margin:auto;padding:16px 12px 118px}
+.card{background:#ffffffd9;border:1px solid #e6ebf2;border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 12px 30px #06152e12}
+.cardTitle{font-size:11px;letter-spacing:2px;font-weight:900;color:#667085;text-transform:uppercase}
+#sellerList{display:flex;gap:12px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}
+#sellerList::-webkit-scrollbar,#cats::-webkit-scrollbar{display:none}
+.seller{border:2px solid #edf0f5;background:#fbfcfe;border-radius:18px;padding:12px 10px;min-width:104px;font:inherit;transition:.2s}
+.seller img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 5px 16px #0002}
+.seller b{display:block;margin-top:7px;font-size:14px}
+.seller.on{border-color:#ff6a00;background:#fff5ec;box-shadow:0 12px 26px #ff6a0029;transform:translateY(-2px)}
+#cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}
+.chip{white-space:nowrap;border:1px solid #e2e8f2;background:#fff;padding:10px 16px;border-radius:999px;font-weight:800;color:#344054;box-shadow:0 4px 12px #06152e0a;transition:.2s}
+.chip.on{background:linear-gradient(135deg,#0a2148,#06152e);color:#fff;border-color:#06152e;box-shadow:0 12px 24px #06152e33}
+.secRow{display:flex;justify-content:space-between;align-items:end;margin:6px 2px 12px}
+h2.sec{font-size:23px;margin:0;color:#06152e;letter-spacing:-.4px}
+#totalCount{font-size:12px;font-weight:900;color:#ff6a00;background:#fff1e6;border:1px solid #ffd9bd;padding:7px 11px;border-radius:999px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.product{background:#fff;border:1.5px solid #e7ecf3;border-radius:23px;overflow:hidden;box-shadow:0 10px 26px #06152e10;transition:border-color .2s,box-shadow .2s;content-visibility:auto;contain-intrinsic-size:320px}
+.product.selected{border-color:#ff6a00;box-shadow:0 16px 34px #ff6a002e}
+.art{aspect-ratio:1;position:relative;cursor:zoom-in;overflow:hidden;background:radial-gradient(220px 160px at 80% 0,#ff6a002e,transparent 60%),linear-gradient(145deg,#dfe8f5,#f7f9fc)}
+.art:after{content:"JG";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;letter-spacing:2px;color:#0d2c5222}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.tick{position:absolute;top:12px;right:12px;z-index:5;min-width:52px;text-align:center;background:linear-gradient(180deg,#ff7d1f,#ff5f00);color:#fff;font-size:15px;font-weight:900;padding:9px 12px;border-radius:999px;box-shadow:0 10px 24px #ff6a0066,inset 0 1px 0 #ffffff66;display:none}
+.product.selected .tick{display:block;animation:pop .25s both}
+@keyframes pop{from{transform:scale(.55)}to{transform:scale(1)}}
+.info{padding:13px}
+.name{font-weight:850;font-size:15px;line-height:1.25;min-height:38px;letter-spacing:-.2px}
+.variant{font-size:11px;letter-spacing:1px;font-weight:800;color:#98a2b3;margin:6px 0 12px}
+.step{display:flex;gap:6px;align-items:center}
+.step button{width:42px;height:44px;border:0;border-radius:14px;background:#eef2f7;font-size:22px;font-weight:900;color:#06152e;transition:.15s}
+.step button:last-child{background:linear-gradient(135deg,#ff7a1a,#ff5a00);color:#fff;box-shadow:0 9px 20px #ff6a0042}
+.step button:active{transform:scale(.92)}
+.step input{width:100%;min-width:0;text-align:center;font-weight:900;border:1px solid #e4eaf2;border-radius:14px;padding:11px 2px;font:inherit;background:#fbfcfe}
+.endMark{text-align:center;color:#98a2b3;font-size:11px;font-weight:900;letter-spacing:3px;padding:28px 0 4px}
+.endMark span{color:#ff6a00}
+footer{position:fixed;bottom:12px;left:12px;right:12px;max-width:760px;margin:auto;background:linear-gradient(135deg,#0a2148f2,#050f24f5);color:#fff;padding:12px 12px 12px 20px;border-radius:999px;display:flex;justify-content:space-between;align-items:center;z-index:20;box-shadow:0 22px 48px #06152e5e;border:1px solid #ffffff26}
+footer small{display:block;color:#bcd0e8;font-size:11px;letter-spacing:1px;margin-top:2px}
+footer button,.primary{background:linear-gradient(135deg,#ff7a1a,#ff5a00);color:#fff;border:0;padding:14px 22px;border-radius:999px;font-weight:900;box-shadow:0 10px 24px #ff6a004d}
+footer button.ready{animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 10px 34px #ff6a008f;transform:scale(1.03)}}
+dialog{border:0;border-radius:26px;width:min(94%,480px);padding:22px;box-shadow:0 30px 80px #0005}
+dialog::backdrop{background:#050f24bb}
+#bigPhoto{width:100%;max-height:70vh;object-fit:contain;border-radius:18px;background:#f2f5f9}
+.line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f5}
+input,textarea{font:inherit}dialog input,dialog textarea{padding:14px;border:1px solid #dfe6ef;border-radius:16px;width:100%;background:#fbfcfe}
+.closeBtn{width:100%;padding:13px;border:0;border-radius:999px;background:#eef2f7;font-weight:900;margin-top:10px}
 </style><link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0a1f44"></head><body>
-<header><div class="brand">JAVA <span>GLASS</span></div>
+<header><div class="top">
+<div class="brandRow"><div class="brand">JAVA <span>GLASS</span></div><div class="live"><i></i>OPEN</div></div>
 <div class="sub">PURE GLASS SOLUTIONS</div>
-<input id="search" placeholder="🔍 Tafuta kifaa au code..."></header>
+<div class="searchWrap"><input id="search" placeholder="Tafuta kifaa au code..."></div>
+</div></header>
 <main>
-<div class="card"><b>Tuma order kwa nani?</b><div id="sellerList"></div></div>
+<div class="card"><div class="cardTitle">Tuma order kwa</div><div id="sellerList"></div></div>
 <div id="cats"></div>
-<div id="recentWrap"></div>
-<div id="popularWrap"></div>
-<h2 class="sec">Accessories Zote</h2>
+<div class="secRow"><h2 class="sec">Accessories</h2><span id="totalCount"></span></div>
 <div id="products" class="grid"></div>
-<button id="more" onclick="showMore()">ONYESHA ZAIDI</button></main>
-<footer><div><b id="count">0</b> items</div>
-<button onclick="openCart()">View Order</button></footer>
+<div class="endMark">JAVA <span>GLASS</span></div>
+</main>
+<footer><div><b id="count">0</b> items<small id="footNote">Chagua vifaa</small></div>
+<button id="viewBtn" onclick="openCart()">View Order →</button></footer>
 <dialog id="photoBox"><h3 id="photoTitle"></h3><img id="bigPhoto">
-<p id="photoVariant"></p><button onclick="photoBox.close()">Close</button></dialog>
+<p id="photoVariant"></p><button class="closeBtn" onclick="photoBox.close()">Close</button></dialog>
 <dialog id="cart"><h2>Order Details</h2><div id="cartLines"></div>
-<p><input id="customer" placeholder="Your full name"></p>
-<p><input id="phone" placeholder="Phone number"></p>
-<p><textarea id="notes" placeholder="Notes"></textarea></p>
+<p><input id="customer" placeholder="Jina lako (si lazima)"></p>
+<p><textarea id="notes" placeholder="Notes (si lazima)"></textarea></p>
 <button class="primary" style="width:100%" onclick="sendOrder()">Send to WhatsApp</button>
-<p id="message"></p><button onclick="cart.close()">Close</button></dialog>
-
+<p id="message"></p><button class="closeBtn" onclick="cart.close()">Close</button></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({
-apiKey:"AIzaSyB4LwsoDZULSzUqS36mzvKaiCnkQnFLJww",
-authDomain:"java-glass.firebaseapp.com",projectId:"java-glass",
-storageBucket:"java-glass.firebasestorage.app",
-messagingSenderId:"761162310426",
-appId:"1:761162310426:web:fab63fbd69854c633a02a3"});
+firebase.initializeApp({apiKey:"AIzaSyB4LwsoDZULSzUqS36mzvKaiCnkQnFLJww",authDomain:"java-glass.firebaseapp.com",projectId:"java-glass",storageBucket:"java-glass.firebasestorage.app",messagingSenderId:"761162310426",appId:"1:761162310426:web:fab63fbd69854c633a02a3"});
 const db=firebase.firestore();
 try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
 const NAMES={A:"Glass Clip Spider",B:"Rubber Strip",C:"Rubber Strip Magnetic",D:"Securing Clip",E:"Bathroom Clip",F:"Small Hanging Wheel",G:"Door Handle",H:"Floor Spring",I:"Door Clamp",J:"Door Lock",K:"Three Words Hinge",L:"Wall Clamp",M:"Top Shaft Pivot",N:"Automatic Door Accessories",O:"Glass Clamp",P:"Glass Hanging Wheel",Q:"Wall Bracket",R:"Swimming Pool Clip",S:"Handle",T:"Glass Clamp Sliding Door",U:"Handrail Nails",V:"Magnetic Strip",W:"Glass Clamp Four Claw",X:"Door Channel Combo XY+YZ",Y:"Sliding Door Frame",Z:"U Channel",a:"Pipe Connector",b:"Pipe",c:"Pipe Bracket"};
@@ -162,99 +189,106 @@ O|Z-3003 304|10000
 O|Z-3003 BLACK|15000
 c|Z-3127 25#|15000
 c|Z-3127 25# BLACK|20000`;
-let items=DATA.split("\n").map((r,i)=>{const x=r.split("|");
-return{id:i+1,name:NAMES[x[0]],code:x[1],price:+x[2],photoUrl:"",sortOrder:i+1}});
-try{const c=JSON.parse(localStorage.getItem("jgItems2")||"null");
-if(c&&c.length)items=c}catch(e){}
-let qty={},limit=24,selectedSeller=null,sellers=[],stats={},cat="Zote";
+let items=DATA.split("\n").map((r,i)=>{const x=r.split("|");return{id:i+1,name:NAMES[x[0]],code:x[1],price:+x[2],photoUrl:"",sortOrder:i+1}});
+try{const c=JSON.parse(localStorage.getItem("jgItems2")||"null");if(c&&c.length)items=c}catch(e){}
+let qty={},selectedSeller=null,sellers=[],cat="Zote",lastSent=[],pendingSent=[],wentToWhatsApp=false,lastCatsKey="",lastProductsKey="",searchTimer=null;
 try{sellers=JSON.parse(localStorage.getItem("jgSellers")||"[]")}catch(e){}
+try{lastSent=JSON.parse(localStorage.getItem("jgLastSentV2")||"[]")}catch(e){}
+try{pendingSent=JSON.parse(localStorage.getItem("jgPendingSentV2")||"[]")}catch(e){}
+try{localStorage.removeItem("jgLastSent")}catch(e){}
 const $=id=>document.getElementById(id);
-const sorted=()=>[...items].sort((a,b)=>
-(a.sortOrder??a.id)-(b.sortOrder??b.id)||a.id-b.id);
-function card(x,badge){return`<div class="product">
-<div class="art" onclick="openPhoto(${x.id})">${badge?`<span class="badge">${badge}</span>`:""}
-${x.photoUrl?`<img decoding="async" src="${x.photoUrl}" onerror="this.remove()">`:""}</div>
-<div class="info"><div class="name">${x.name}</div>
-<div class="variant">${x.code}</div><div class="step">
-<button onclick="change(${x.id},-1)">−</button>
-<input type="number" min="0" value="${qty[x.id]||0}" onchange="setQty(${x.id},this.value)">
+const sorted=()=>[...items].sort((a,b)=>(a.sortOrder??a.id)-(b.sortOrder??b.id)||a.id-b.id);
+function card(x){const q=qty[x.id]||0;return`<div class="product ${q>0?"selected":""}" data-card="${x.id}">
+<div class="art" onclick="openPhoto(${x.id})"><span class="tick">✓ ${q}</span>
+${x.photoUrl?`<img decoding="async" loading="lazy" src="${x.photoUrl}" onerror="this.remove()">`:""}</div>
+<div class="info"><div class="name">${x.name}</div><div class="variant">${x.code}</div>
+<div class="step"><button onclick="change(${x.id},-1)">−</button>
+<input type="number" min="0" value="${q}" onchange="setQty(${x.id},this.value)">
 <button onclick="change(${x.id},1)">+</button></div></div></div>`}
-function renderCats(){
-const names=["Zote",...new Set(sorted().map(x=>x.name))];
-$("cats").innerHTML=names.map(n=>
-`<button class="chip ${n===cat?"on":""}" onclick="setCat('${n.replace(/'/g,"\\'")}')">${n}</button>`).join("")}
-function setCat(n){cat=n;limit=24;render()}
+function renderCats(){const names=["Zote",...new Set(sorted().map(x=>x.name))],key=names.join("|")+"#"+cat;
+if(key===lastCatsKey)return;lastCatsKey=key;
+$("cats").innerHTML=names.map(n=>`<button class="chip ${n===cat?"on":""}" onclick="setCat('${n.replace(/'/g,"\\'")}')">${n}</button>`).join("")}
+function setCat(n){cat=n;render()}
 function renderSellers(){
+if(sellers.length===1)selectedSeller=sellers[0];
+else if(selectedSeller&&!sellers.some(s=>s.phone===selectedSeller.phone))selectedSeller=null;
 $("sellerList").innerHTML=sellers.length?"":"<small>Hakuna mpokeaji bado</small>";
-sellers.forEach(s=>{const b=document.createElement("button");b.className="seller";
-b.innerHTML=`<img src="${s.photoUrl||""}" onerror="this.outerHTML='👤'"><br><b>${s.name}</b>`;
-b.onclick=()=>{selectedSeller=s;document.querySelectorAll(".seller")
-.forEach(x=>x.style.borderColor="#eee");b.style.borderColor="#ff6a00"};
+sellers.forEach(s=>{const b=document.createElement("button");
+b.className="seller"+(selectedSeller&&selectedSeller.phone===s.phone?" on":"");
+b.innerHTML=`<img src="${s.photoUrl||""}" onerror="this.outerHTML='👤'"><b>${s.name}</b>`;
+b.onclick=()=>{selectedSeller=s;renderSellers()};
 $("sellerList").appendChild(b)})}
-db.collection("catalogueReceivers").onSnapshot(snap=>{
-sellers=snap.docs.map(d=>d.data());
-try{localStorage.setItem("jgSellers",JSON.stringify(sellers))}catch(e){}
-renderSellers()});
+db.collection("catalogueReceivers").onSnapshot(snap=>{sellers=snap.docs.map(d=>d.data());
+try{localStorage.setItem("jgSellers",JSON.stringify(sellers))}catch(e){}renderSellers()});
 db.collection("catalogueProducts").onSnapshot(snap=>{
-if(!snap.empty){
+if(snap.empty)return;
 const fromDb=snap.docs.map(d=>{const p=d.data();
-return{id:+p.id||+d.id,name:p.name,code:p.code,price:p.price,
-photoUrl:p.photoUrl||"",sortOrder:p.sortOrder}});
+return{id:+p.id||+d.id,name:p.name,code:p.code,price:p.price,photoUrl:p.photoUrl||"",sortOrder:p.sortOrder}});
+const key=JSON.stringify(fromDb.map(p=>[p.id,p.name,p.code,p.sortOrder,p.photoUrl?p.photoUrl.length:0]));
+if(key===lastProductsKey)return;lastProductsKey=key;
 const map={};items.forEach(x=>map[x.id]=x);
 fromDb.forEach(p=>{map[p.id]=Object.assign({},map[p.id]||{},p)});
 items=Object.values(map);
-try{localStorage.setItem("jgItems2",JSON.stringify(items))}catch(e){}}
+try{localStorage.setItem("jgItems2",JSON.stringify(items))}catch(e){}
 render()});
-db.collection("productStats").onSnapshot(snap=>{
-stats={};snap.docs.forEach(d=>stats[d.id]=d.data().requests||0);render()});
 function filtered(){const q=$("search").value.toLowerCase();
-return sorted().filter(x=>(cat==="Zote"||x.name===cat)&&
-(x.name+" "+x.code).toLowerCase().includes(q))}
-function render(){renderCats();
-let recent=[];try{recent=JSON.parse(localStorage.getItem("jgRecent")||"[]")}catch(e){}
-const rec=recent.map(id=>items.find(x=>x.id===id)).filter(Boolean).slice(0,6);
-$("recentWrap").innerHTML=rec.length?
-`<h2 class="sec">Ulizoagiza Mwisho</h2><div class="grid">${rec.map(x=>card(x,"")).join("")}</div>`:"";
-const pop=[...items].filter(x=>stats[x.id]>0)
-.sort((a,b)=>stats[b.id]-stats[a.id]).slice(0,6);
-$("popularWrap").innerHTML=pop.length?
-`<h2 class="sec">🔥 Zinazoombwa Sana</h2><div class="grid">${pop.map(x=>card(x,"🔥 Maarufu")).join("")}</div>`:"";
-const list=filtered();
-$("products").innerHTML=list.slice(0,limit).map(x=>card(x,"")).join("");
-$("more").style.display=list.length>limit?"block":"none";
-$("count").textContent=Object.values(qty).reduce((a,b)=>a+b,0)}
-function showMore(){limit+=24;render()}
-function setQty(id,v){qty[id]=Math.max(0,Math.min(10000,+v||0));render()}
-function change(id,n){qty[id]=Math.max(0,(qty[id]||0)+n);render()}
+return sorted().filter(x=>(cat==="Zote"||x.name===cat)&&(x.name+" "+x.code).toLowerCase().includes(q))
+.sort((a,b)=>{
+const ia=lastSent.indexOf(a.id),ib=lastSent.indexOf(b.id);
+if(ia>-1&&ib>-1)return ia-ib;
+if(ia>-1)return -1;
+if(ib>-1)return 1;
+return (a.sortOrder??a.id)-(b.sortOrder??b.id)})}
+function updateCount(){const n=Object.values(qty).reduce((a,b)=>a+b,0);
+$("count").textContent=n;$("footNote").textContent=n?"Tayari kutuma":"Chagua vifaa";
+$("viewBtn").classList.toggle("ready",n>0)}
+function render(){renderCats();const list=filtered();
+$("products").innerHTML=list.map(card).join("");
+$("totalCount").textContent=list.length+" items";updateCount()}
+function refreshCard(id){const el=document.querySelector(`[data-card="${id}"]`);if(!el)return;
+const q=qty[id]||0;el.classList.toggle("selected",q>0);
+el.querySelector("input").value=q;el.querySelector(".tick").textContent="✓ "+q;updateCount()}
+function setQty(id,v){qty[id]=Math.max(0,Math.min(10000,+v||0));refreshCard(id)}
+function change(id,n){qty[id]=Math.max(0,(qty[id]||0)+n);refreshCard(id)}
 function openPhoto(id){const x=items.find(v=>v.id===id);
 $("photoTitle").textContent=x.name;$("photoVariant").textContent=x.code;
 $("bigPhoto").src=x.photoUrl||"";photoBox.showModal()}
 function openCart(){$("cartLines").innerHTML=items.filter(x=>qty[x.id]>0)
-.map(x=>`<div class="line"><span>${x.name}<br><small>${x.code}</small></span>
-<b>× ${qty[x.id]}</b></div>`).join("")||"Order is empty";cart.showModal()}
+.map(x=>`<div class="line"><span>${x.name}<br><small>${x.code}</small></span><b>× ${qty[x.id]}</b></div>`).join("")||"Order is empty";cart.showModal()}
+function applySentOrder(){
+if(!pendingSent.length)return;
+lastSent=pendingSent;pendingSent=[];wentToWhatsApp=false;
+try{localStorage.setItem("jgLastSentV2",JSON.stringify(lastSent));
+localStorage.removeItem("jgPendingSentV2")}catch(e){}
+qty={};$("customer").value="";$("notes").value="";$("message").textContent="";
+cat="Zote";$("search").value="";render();scrollTo({top:0,behavior:"smooth"})}
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden&&pendingSent.length)wentToWhatsApp=true;
+else if(!document.hidden&&wentToWhatsApp)applySentOrder()});
+addEventListener("blur",()=>{if(pendingSent.length)wentToWhatsApp=true});
+addEventListener("focus",()=>{if(wentToWhatsApp)setTimeout(applySentOrder,350)});
+addEventListener("pageshow",e=>{if(e.persisted&&pendingSent.length)applySentOrder()});
 async function sendOrder(){
-if(sellers.length&&!selectedSeller){$("message").textContent="Chagua mpokeaji kwanza";
+if(sellers.length>1&&!selectedSeller){$("message").textContent="Chagua mpokeaji kwanza";
 cart.close();scrollTo({top:0,behavior:"smooth"});return}
-const sel=items.filter(x=>qty[x.id]>0);
-const name=$("customer").value.trim(),phone=$("phone").value.trim();
-if(!sel.length||!name||!phone){$("message").textContent="Chagua kifaa, jaza jina na simu";return}
+const sel=items.filter(x=>qty[x.id]>0),name=$("customer").value.trim(),notes=$("notes").value.trim();
+if(!sel.length){$("message").textContent="Chagua kifaa kwanza";return}
 try{const batch=db.batch();
 sel.forEach(x=>batch.set(db.collection("productStats").doc(String(x.id)),
-{requests:firebase.firestore.FieldValue.increment(1),
-qty:firebase.firestore.FieldValue.increment(qty[x.id])},{merge:true}));
+{requests:firebase.firestore.FieldValue.increment(1),qty:firebase.firestore.FieldValue.increment(qty[x.id])},{merge:true}));
 await batch.commit()}catch(e){}
-try{const old=JSON.parse(localStorage.getItem("jgRecent")||"[]");
-localStorage.setItem("jgRecent",JSON.stringify(
-[...sel.map(x=>x.id),...old.filter(id=>!sel.some(x=>x.id===id))].slice(0,12)))}catch(e){}
-const msg="JAVA GLASS ORDER\nCustomer: "+name+"\nPhone: "+phone+"\n\n"+
+const msg="JAVA GLASS ORDER\n"+(name?"Customer: "+name+"\n":"")+"\n"+
 sel.map(x=>x.name+" ("+x.code+") × "+qty[x.id]).join("\n")+
-"\n\nNotes: "+$("notes").value+"\nORDER-ID: "+sel.map(x=>x.id+":"+qty[x.id]).join(",");
-location.href="https://wa.me/"+(selectedSeller?selectedSeller.phone:"255789520753")+
-"?text="+encodeURIComponent(msg)}
-$("search").oninput=()=>{limit=24;render()};
+(notes?"\n\nNotes: "+notes:"")+
+"\nORDER-ID: "+sel.map(x=>x.id+":"+qty[x.id]).join(",");
+const phone=selectedSeller?selectedSeller.phone:"255789520753";
+pendingSent=sel.map(x=>x.id);wentToWhatsApp=false;
+try{localStorage.setItem("jgPendingSentV2",JSON.stringify(pendingSent))}catch(e){}
+cart.close();
+location.href="https://wa.me/"+phone+"?text="+encodeURIComponent(msg)}
+$("search").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,120)};
 renderSellers();render();
+if(pendingSent.length&&performance.navigation&&performance.navigation.type===1)applySentOrder();
 </script><script>
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js");
-}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=5")}
 </script></body></html>

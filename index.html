@@ -64,14 +64,15 @@ footer button,.primary{background:linear-gradient(135deg,#ff7a1a,#ff5a00);color:
 .primary{background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 10px 24px #25d36655}
 footer button.ready{animation:pulse 1.8s infinite}
 @keyframes pulse{50%{box-shadow:0 10px 34px #ff6a008f;transform:scale(1.03)}}
-dialog{border:0;border-radius:26px;width:min(94%,480px);padding:22px;box-shadow:0 30px 80px #0005}
+dialog{border:0;border-radius:26px;width:min(94%,520px);max-height:92vh;overflow-y:auto;padding:22px;box-shadow:0 30px 80px #0005}
 dialog::backdrop{background:#050f24bb}
-#bigPhoto{width:100%;max-height:70vh;object-fit:contain;border-radius:18px;background:#f2f5f9}
+.mediaLabel{font-size:11px;letter-spacing:2px;font-weight:900;color:#ff6a00;margin:16px 0 8px}
+#bigPhoto{width:100%;max-height:55vh;object-fit:contain;border-radius:18px;background:#f2f5f9;display:block}
 #bigVideoWrap{display:none}
-#bigVideoWrap video,#bigVideoWrap iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000}
+#bigVideoWrap video,#bigVideoWrap iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000;display:block}
 .line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f5}
 input,textarea{font:inherit}dialog input,dialog textarea{padding:14px;border:1px solid #dfe6ef;border-radius:16px;width:100%;background:#fbfcfe}
-.closeBtn{width:100%;padding:13px;border:0;border-radius:999px;background:#eef2f7;font-weight:900;margin-top:10px}
+.closeBtn{width:100%;padding:13px;border:0;border-radius:999px;background:#eef2f7;font-weight:900;margin-top:14px}
 </style><link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0a1f44"></head><body>
 <header><div class="top">
@@ -88,8 +89,10 @@ input,textarea{font:inherit}dialog input,dialog textarea{padding:14px;border:1px
 </main>
 <footer><div><b id="count">0</b> items<small id="footNote">Chagua vifaa</small></div>
 <button id="viewBtn" onclick="openCart()">View Order →</button></footer>
-<dialog id="photoBox"><h3 id="photoTitle"></h3><div id="bigVideoWrap"></div><img id="bigPhoto">
-<p id="photoVariant"></p><button class="closeBtn" onclick="photoBox.close()">Close</button></dialog>
+<dialog id="photoBox"><h3 id="photoTitle"></h3><p id="photoVariant"></p>
+<div id="photoSection"><div class="mediaLabel">PICHA</div><img id="bigPhoto"></div>
+<div id="videoSection" style="display:none"><div class="mediaLabel">▶ VIDEO</div><div id="bigVideoWrap"></div></div>
+<button class="closeBtn" onclick="photoBox.close()">Close</button></dialog>
 <dialog id="cart"><h2>Order Details</h2><div id="cartLines"></div>
 <p><input id="customer" placeholder="Jina lako (si lazima)"></p>
 <p><textarea id="notes" placeholder="Notes (si lazima)"></textarea></p>
@@ -257,13 +260,15 @@ function setQty(id,v){qty[id]=Math.max(0,Math.min(10000,+v||0));refreshCard(id)}
 function change(id,n){qty[id]=Math.max(0,(qty[id]||0)+n);refreshCard(id)}
 function openPhoto(id){const x=items.find(v=>v.id===id);
 $("photoTitle").textContent=x.name;$("photoVariant").textContent=x.code;
+if(x.photoUrl){$("photoSection").style.display="block";$("bigPhoto").src=x.photoUrl}
+else{$("photoSection").style.display="none";$("bigPhoto").removeAttribute("src")}
 const wrap=$("bigVideoWrap");wrap.innerHTML="";
 if(x.videoUrl){
 const m=x.videoUrl.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
 wrap.innerHTML=m?`<iframe src="https://www.youtube.com/embed/${m[1]}?rel=0" allowfullscreen allow="autoplay;encrypted-media"></iframe>`
 :`<video controls playsinline preload="metadata" src="${x.videoUrl}"></video>`;
-wrap.style.display="block";$("bigPhoto").style.display="none";
-}else{wrap.style.display="none";$("bigPhoto").style.display="";$("bigPhoto").src=x.photoUrl||""}
+wrap.style.display="block";$("videoSection").style.display="block";
+}else{wrap.style.display="none";$("videoSection").style.display="none"}
 photoBox.showModal()}
 photoBox.addEventListener("close",()=>{$("bigVideoWrap").innerHTML=""});
 function openCart(){$("cartLines").innerHTML=items.filter(x=>qty[x.id]>0)
@@ -304,5 +309,5 @@ $("search").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render
 renderSellers();render();
 if(pendingSent.length&&performance.navigation&&performance.navigation.type===1)applySentOrder();
 </script><script>
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=6")}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=7")}
 </script></body></html>

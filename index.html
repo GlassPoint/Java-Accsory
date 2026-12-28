@@ -49,7 +49,7 @@ h2.sec{font-size:23px;margin:0;color:#06152e;letter-spacing:-.4px}
 @keyframes pop{from{transform:scale(.55)}to{transform:scale(1)}}
 .videoRow{grid-column:1/-1;background:#000;border-radius:23px;overflow:hidden;box-shadow:0 10px 26px #06152e10}
 .videoRow video,.videoRow iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
-.videoRow p{margin:0;padding:10px 14px;background:#fff;font-weight:900;color:#06152e}
+.videoRow p{margin:0;padding:10px 14px;background:#fff;font-weight:900;color:#06152e;white-space:pre-line}
 .info{padding:13px}
 .name{font-weight:850;font-size:15px;line-height:1.25;min-height:38px;letter-spacing:-.2px}
 .variant{font-size:11px;letter-spacing:1px;font-weight:800;color:#98a2b3;margin:6px 0 12px}
@@ -198,7 +198,7 @@ O|Z-3003 304|10000
 O|Z-3003 BLACK|15000
 c|Z-3127 25#|15000
 c|Z-3127 25# BLACK|20000`;
-let items=DATA.split("\n").map((r,i)=>{const x=r.split("|");return{id:i+1,name:NAMES[x[0]],code:x[1],price:+x[2],photoUrl:"",videoUrl:"",sortOrder:i+1}});
+let items=DATA.split("\n").map((r,i)=>{const x=r.split("|");return{id:i+1,name:NAMES[x[0]],code:x[1],price:+x[2],photoUrl:"",videoUrl:"",videoDesc:NAMES[x[0]],sortOrder:i+1}});
 try{const c=JSON.parse(localStorage.getItem("jgItems2")||"null");if(c&&c.length)items=c}catch(e){}
 let qty={},selectedSeller=null,sellers=[],cat="Zote",lastSent=[],pendingSent=[],wentToWhatsApp=false,lastCatsKey="",lastProductsKey="",searchTimer=null;
 try{sellers=JSON.parse(localStorage.getItem("jgSellers")||"[]")}catch(e){}
@@ -218,7 +218,7 @@ function videoRow(x){if(!x.videoUrl)return"";
 const m=x.videoUrl.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
 const v=m?`<iframe loading="lazy" src="https://www.youtube.com/embed/${m[1]}?rel=0" allowfullscreen allow="autoplay;encrypted-media"></iframe>`
 :`<video controls playsinline preload="metadata" src="${x.videoUrl}"></video>`;
-return`<div class="videoRow">${v}<p>▶ ${x.name} (${x.code})</p></div>`}
+return`<div class="videoRow">${v}<p>▶ ${x.videoDesc||x.name}</p></div>`}
 function renderCats(){const names=["Zote",...new Set(sorted().map(x=>x.name))],key=names.join("|")+"#"+cat;
 if(key===lastCatsKey)return;lastCatsKey=key;
 $("cats").innerHTML=names.map(n=>`<button class="chip ${n===cat?"on":""}" onclick="setCat('${n.replace(/'/g,"\\'")}')">${n}</button>`).join("")}
@@ -237,8 +237,8 @@ try{localStorage.setItem("jgSellers",JSON.stringify(sellers))}catch(e){}renderSe
 db.collection("catalogueProducts").onSnapshot(snap=>{
 if(snap.empty)return;
 const fromDb=snap.docs.map(d=>{const p=d.data();
-return{id:+p.id||+d.id,name:p.name,code:p.code,price:p.price,photoUrl:p.photoUrl||"",videoUrl:p.videoUrl||"",sortOrder:p.sortOrder}});
-const key=JSON.stringify(fromDb.map(p=>[p.id,p.name,p.code,p.sortOrder,p.photoUrl?p.photoUrl.length:0,p.videoUrl||""]));
+return{id:+p.id||+d.id,name:p.name,code:p.code,price:p.price,photoUrl:p.photoUrl||"",videoUrl:p.videoUrl||"",videoDesc:p.videoDesc||"",sortOrder:p.sortOrder}});
+const key=JSON.stringify(fromDb.map(p=>[p.id,p.name,p.code,p.sortOrder,p.photoUrl?p.photoUrl.length:0,p.videoUrl||"",p.videoDesc||""]));
 if(key===lastProductsKey)return;lastProductsKey=key;
 const map={};items.forEach(x=>map[x.id]=x);
 fromDb.forEach(p=>{map[p.id]=Object.assign({},map[p.id]||{},p)});
@@ -315,5 +315,5 @@ $("search").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render
 renderSellers();render();
 if(pendingSent.length&&performance.navigation&&performance.navigation.type===1)applySentOrder();
 </script><script>
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=9")}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=10")}
 </script></body></html>

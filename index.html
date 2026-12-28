@@ -41,19 +41,17 @@ h2.sec{font-size:23px;margin:0;color:#06152e;letter-spacing:-.4px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
 .product{background:#fff;border:1.5px solid #e7ecf3;border-radius:23px;overflow:hidden;box-shadow:0 10px 26px #06152e10;transition:border-color .2s,box-shadow .2s;content-visibility:auto;contain-intrinsic-size:320px}
 .product.selected{border-color:#ff6a00;box-shadow:0 16px 34px #ff6a002e}
-.product.hasVideo{grid-column:1/-1;contain-intrinsic-size:620px}
 .art{aspect-ratio:1;position:relative;cursor:zoom-in;overflow:hidden;background:radial-gradient(220px 160px at 80% 0,#ff6a002e,transparent 60%),linear-gradient(145deg,#dfe8f5,#f7f9fc)}
-.product.hasVideo .art{aspect-ratio:16/10}
 .art:after{content:"JG";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;letter-spacing:2px;color:#0d2c5222}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .tick{position:absolute;top:12px;right:12px;z-index:5;min-width:52px;text-align:center;background:linear-gradient(180deg,#ff7d1f,#ff5f00);color:#fff;font-size:15px;font-weight:900;padding:9px 12px;border-radius:999px;box-shadow:0 10px 24px #ff6a0066,inset 0 1px 0 #ffffff66;display:none}
 .product.selected .tick{display:block;animation:pop .25s both}
 @keyframes pop{from{transform:scale(.55)}to{transform:scale(1)}}
-.cardVideo{background:#000}
-.cardVideo video,.cardVideo iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.videoRow{grid-column:1/-1;background:#000;border-radius:23px;overflow:hidden;box-shadow:0 10px 26px #06152e10}
+.videoRow video,.videoRow iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.videoRow p{margin:0;padding:10px 14px;background:#fff;font-weight:900;color:#06152e}
 .info{padding:13px}
 .name{font-weight:850;font-size:15px;line-height:1.25;min-height:38px;letter-spacing:-.2px}
-.product.hasVideo .name{font-size:18px;min-height:0}
 .variant{font-size:11px;letter-spacing:1px;font-weight:800;color:#98a2b3;margin:6px 0 12px}
 .step{display:flex;gap:6px;align-items:center}
 .step button{width:42px;height:44px;border:0;border-radius:14px;background:#eef2f7;font-size:22px;font-weight:900;color:#06152e;transition:.15s}
@@ -209,17 +207,18 @@ try{pendingSent=JSON.parse(localStorage.getItem("jgPendingSentV2")||"[]")}catch(
 try{localStorage.removeItem("jgLastSent")}catch(e){}
 const $=id=>document.getElementById(id);
 const sorted=()=>[...items].sort((a,b)=>(a.sortOrder??a.id)-(b.sortOrder??b.id)||a.id-b.id);
-function videoHtml(url){const m=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
-return m?`<iframe loading="lazy" src="https://www.youtube.com/embed/${m[1]}?rel=0" allowfullscreen allow="autoplay;encrypted-media"></iframe>`
-:`<video controls playsinline preload="metadata" src="${url}"></video>`}
-function card(x){const q=qty[x.id]||0;return`<div class="product ${q>0?"selected":""} ${x.videoUrl?"hasVideo":""}" data-card="${x.id}">
+function card(x){const q=qty[x.id]||0;return`<div class="product ${q>0?"selected":""}" data-card="${x.id}">
 <div class="art" onclick="openPhoto(${x.id})"><span class="tick">✓ ${q}</span>
 ${x.photoUrl?`<img decoding="async" loading="lazy" src="${x.photoUrl}" onerror="this.remove()">`:""}</div>
-${x.videoUrl?`<div class="cardVideo">${videoHtml(x.videoUrl)}</div>`:""}
 <div class="info"><div class="name">${x.name}</div><div class="variant">${x.code}</div>
 <div class="step"><button onclick="change(${x.id},-1)">−</button>
 <input type="number" min="0" value="${q}" onchange="setQty(${x.id},this.value)">
 <button onclick="change(${x.id},1)">+</button></div></div></div>`}
+function videoRow(x){if(!x.videoUrl)return"";
+const m=x.videoUrl.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+const v=m?`<iframe loading="lazy" src="https://www.youtube.com/embed/${m[1]}?rel=0" allowfullscreen allow="autoplay;encrypted-media"></iframe>`
+:`<video controls playsinline preload="metadata" src="${x.videoUrl}"></video>`;
+return`<div class="videoRow">${v}<p>▶ ${x.name} (${x.code})</p></div>`}
 function renderCats(){const names=["Zote",...new Set(sorted().map(x=>x.name))],key=names.join("|")+"#"+cat;
 if(key===lastCatsKey)return;lastCatsKey=key;
 $("cats").innerHTML=names.map(n=>`<button class="chip ${n===cat?"on":""}" onclick="setCat('${n.replace(/'/g,"\\'")}')">${n}</button>`).join("")}
@@ -258,7 +257,7 @@ function updateCount(){const n=Object.values(qty).reduce((a,b)=>a+b,0);
 $("count").textContent=n;$("footNote").textContent=n?"Tayari kutuma":"Chagua vifaa";
 $("viewBtn").classList.toggle("ready",n>0)}
 function render(){renderCats();const list=filtered();
-$("products").innerHTML=list.map(card).join("");
+$("products").innerHTML=list.map(x=>card(x)+videoRow(x)).join("");
 $("totalCount").textContent=list.length+" items";updateCount()}
 function refreshCard(id){const el=document.querySelector(`[data-card="${id}"]`);if(!el)return;
 const q=qty[id]||0;el.classList.toggle("selected",q>0);
@@ -270,7 +269,10 @@ $("photoTitle").textContent=x.name;$("photoVariant").textContent=x.code;
 if(x.photoUrl){$("photoSection").style.display="block";$("bigPhoto").src=x.photoUrl}
 else{$("photoSection").style.display="none";$("bigPhoto").removeAttribute("src")}
 const wrap=$("bigVideoWrap");wrap.innerHTML="";
-if(x.videoUrl){wrap.innerHTML=videoHtml(x.videoUrl);
+if(x.videoUrl){
+const m=x.videoUrl.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+wrap.innerHTML=m?`<iframe src="https://www.youtube.com/embed/${m[1]}?rel=0" allowfullscreen allow="autoplay;encrypted-media"></iframe>`
+:`<video controls playsinline preload="metadata" src="${x.videoUrl}"></video>`;
 wrap.style.display="block";$("videoSection").style.display="block";
 }else{wrap.style.display="none";$("videoSection").style.display="none"}
 photoBox.showModal()}
@@ -313,5 +315,5 @@ $("search").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render
 renderSellers();render();
 if(pendingSent.length&&performance.navigation&&performance.navigation.type===1)applySentOrder();
 </script><script>
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=8")}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=9")}
 </script></body></html>

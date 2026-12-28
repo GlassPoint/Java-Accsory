@@ -198,8 +198,9 @@ O|Z-3003 304|10000
 O|Z-3003 BLACK|15000
 c|Z-3127 25#|15000
 c|Z-3127 25# BLACK|20000`;
-let items=DATA.split("\n").map((r,i)=>{const x=r.split("|");return{id:i+1,name:NAMES[x[0]],code:x[1],price:+x[2],photoUrl:"",videoUrl:"",videoDesc:NAMES[x[0]],sortOrder:i+1}});
-try{const c=JSON.parse(localStorage.getItem("jgItems2")||"null");if(c&&c.length)items=c}catch(e){}
+const baseItems=DATA.split("\n").map((r,i)=>{const x=r.split("|");return{id:i+1,name:NAMES[x[0]],code:x[1],price:+x[2],photoUrl:"",videoUrl:"",videoDesc:"",sortOrder:i+1}});
+let items=baseItems.map(x=>({...x}));
+try{localStorage.removeItem("jgItems2");localStorage.removeItem("jgItems")}catch(e){}
 let qty={},selectedSeller=null,sellers=[],cat="Zote",lastSent=[],pendingSent=[],wentToWhatsApp=false,lastCatsKey="",lastProductsKey="",searchTimer=null;
 try{sellers=JSON.parse(localStorage.getItem("jgSellers")||"[]")}catch(e){}
 try{lastSent=JSON.parse(localStorage.getItem("jgLastSentV2")||"[]")}catch(e){}
@@ -235,15 +236,13 @@ $("sellerList").appendChild(b)})}
 db.collection("catalogueReceivers").onSnapshot(snap=>{sellers=snap.docs.map(d=>d.data());
 try{localStorage.setItem("jgSellers",JSON.stringify(sellers))}catch(e){}renderSellers()});
 db.collection("catalogueProducts").onSnapshot(snap=>{
-if(snap.empty)return;
 const fromDb=snap.docs.map(d=>{const p=d.data();
 return{id:+p.id||+d.id,name:p.name,code:p.code,price:p.price,photoUrl:p.photoUrl||"",videoUrl:p.videoUrl||"",videoDesc:p.videoDesc||"",sortOrder:p.sortOrder}});
-const key=JSON.stringify(fromDb.map(p=>[p.id,p.name,p.code,p.sortOrder,p.photoUrl?p.photoUrl.length:0,p.videoUrl||"",p.videoDesc||""]));
+const key=JSON.stringify(fromDb);
 if(key===lastProductsKey)return;lastProductsKey=key;
-const map={};items.forEach(x=>map[x.id]=x);
+const map={};baseItems.forEach(x=>map[x.id]={...x});
 fromDb.forEach(p=>{map[p.id]=Object.assign({},map[p.id]||{},p)});
 items=Object.values(map);
-try{localStorage.setItem("jgItems2",JSON.stringify(items))}catch(e){}
 render()});
 function filtered(){const q=$("search").value.toLowerCase();
 return sorted().filter(x=>(cat==="Zote"||x.name===cat)&&(x.name+" "+x.code).toLowerCase().includes(q))
@@ -315,5 +314,5 @@ $("search").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render
 renderSellers();render();
 if(pendingSent.length&&performance.navigation&&performance.navigation.type===1)applySentOrder();
 </script><script>
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=10")}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=11")}
 </script></body></html>
